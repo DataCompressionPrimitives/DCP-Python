@@ -1,0 +1,23 @@
+# Makefile.user.template - copy to Makefile.user and fill in your values.
+# Makefile.user is git-ignored; this template is tracked.
+
+# --------------------------------------------------------------------------
+# Python / pipenv
+# --------------------------------------------------------------------------
+# Override if the default Python version is not available under that name.
+# PYTHON_VERSION ?= 3.14
+
+# Reuse an in-project .venv so `pipenv run` uses it without creating a new env:
+#   export PIPENV_VENV_IN_PROJECT = 1
+
+# --------------------------------------------------------------------------
+# Package index
+# --------------------------------------------------------------------------
+# PIP_INDEX_URL ?= https://your-pypi-mirror/simple
+
+# --------------------------------------------------------------------------
+# pre-check extension
+# --------------------------------------------------------------------------
+# define user-pre-check
+# 	@echo "Running custom pre-checks..."
+# endef

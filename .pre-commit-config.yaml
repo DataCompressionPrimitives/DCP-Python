@@ -1,0 +1,58 @@
+# See documentation at: https://pre-commit.com/
+#
+# ruff, mypy and pre-commit-hooks are declared as `language: system` so they
+# run the copies already installed in the pipenv virtualenv. Run via
+# `make precommit` / `make lint` (i.e. `pipenv run pre-commit run --all-files`)
+# so the venv's bin/ is on PATH.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.20
+    hooks:
+      - id: ruff
+        language: system
+        types_or: [python, pyi]
+        args: [--fix]
+      - id: ruff-format
+        language: system
+        types_or: [python, pyi]
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: mypy dcp
+        language: system
+        pass_filenames: false
+        types: [python]
+
+  # General fixers and safety checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        language: system
+        exclude: ^(README\.md|docs/.*\.md)$
+      - id: end-of-file-fixer
+        language: system
+      - id: debug-statements
+        language: system
+      - id: check-yaml
+        language: system
+      - id: check-merge-conflict
+        language: system
+      - id: check-ast
+        language: system
+      - id: check-docstring-first
+        language: system
+      - id: name-tests-test
+        language: system
+        args: ["--pytest-test-first"]
+        exclude: ^dcp/tests/conftest\.py$|^dcp/tests/helpers\.py$
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pipenv run pytest dcp/tests
+        language: system
+        pass_filenames: false

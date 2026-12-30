@@ -1,0 +1,22 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+
+[dev-packages]
+setuptools = "*"
+pytest = ">=7.4"
+pytest-cov = "*"
+pytest-mock = "*"
+coverage = "*"
+mypy = "*"
+ruff = ">=0.5.6"
+pre-commit = "*"
+pre-commit-hooks = "*"
+build = "*"
+twine = "*"
+
+[requires]
+python_version = "3.14"

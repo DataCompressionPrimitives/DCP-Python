@@ -1,0 +1,3 @@
+include README.md LICENSE.md CHANGELOG.md DEVELOP.md IMPLEMENTATIONS.md Pipfile Makefile
+recursive-include dcp *.py py.typed
+recursive-include tests *.py
