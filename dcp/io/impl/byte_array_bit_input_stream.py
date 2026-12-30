@@ -18,7 +18,10 @@ class ByteArrayBitInputStream(BitInputStream):
     """Read bits from an in-memory byte buffer with aligned byte fast paths."""
 
     def __init__(self, data: Buffer, offset: int = 0, length: Optional[int] = None) -> None:
-        buffer = memoryview(data).cast("B")
+        if isinstance(data, memoryview) and data.ndim == 1 and data.format == "B":
+            buffer = data
+        else:
+            buffer = memoryview(data).cast("B")
         if length is None:
             length = len(buffer) - offset
         if offset < 0 or length < 0 or offset + length > len(buffer):
